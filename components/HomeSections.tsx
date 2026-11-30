@@ -175,24 +175,38 @@ export const EssaysSection = ({
       </ul>
 
       {earlier.length > 0 && (
-        <ol id="essays-earlier" className="home-rows" hidden={!open}>
-          {earlier.map((essay, i) => (
-            <li key={i}>
-              <EssayLink essay={essay} className="home-row">
-                <span className="home-row-title">
-                  {essay.title}
-                  {essay.isExternal && <ExternalLinkIcon />}
-                </span>
-                {essay.description && (
-                  <span className="home-row-text">
-                    {clip(essay.description, 140)}
-                  </span>
-                )}
-                <span className="home-meta">{formatDate(essay.published)}</span>
-              </EssayLink>
-            </li>
-          ))}
-        </ol>
+        // Grows open (and shut) rather than appearing; closed, it's inert so
+        // its links can't be tabbed to.
+        <div
+          className={`home-collapse${open ? " home-collapse--open" : ""}`}
+          {...(open ? {} : ({ inert: "" } as any))}
+        >
+          <div>
+            <ol id="essays-earlier" className="home-rows">
+              {earlier.map((essay, i) => (
+                <li
+                  key={i}
+                  style={{ "--i": Math.min(i, 12) } as React.CSSProperties}
+                >
+                  <EssayLink essay={essay} className="home-row">
+                    <span className="home-row-title">
+                      {essay.title}
+                      {essay.isExternal && <ExternalLinkIcon />}
+                    </span>
+                    {essay.description && (
+                      <span className="home-row-text">
+                        {clip(essay.description, 140)}
+                      </span>
+                    )}
+                    <span className="home-meta">
+                      {formatDate(essay.published)}
+                    </span>
+                  </EssayLink>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       )}
     </section>
   );
@@ -435,3 +449,39 @@ const AreaCard = ({
     </li>
   );
 };
+
+/**
+ * Accounts to follow, after a divider at the bottom of the
+ * homepage: one small card per account, with what's posted there.
+ */
+export const SocialSection = ({ config }: { config: HomeConfig["social"] }) => (
+  <>
+    <hr className="home-divider" />
+    <section
+      id="connect"
+      aria-labelledby="connect-title"
+      className="home-section"
+    >
+      <SectionHead id="connect" title={config.title} />
+      <p className="home-intro">{config.intro}</p>
+      <ul className="home-grid home-grid--social">
+        {config.links.map((link) => (
+          <li key={link.url}>
+            <a
+              className="home-tile"
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="home-tile-title">
+                {link.label} <ExternalLinkIcon />
+              </span>
+              <span className="home-meta">{link.handle}</span>
+              <span className="home-tile-text">{link.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </>
+);

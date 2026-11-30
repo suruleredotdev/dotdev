@@ -339,6 +339,68 @@ body.DARK {
   }
 }
 
+/* Accounts to follow: four across on desktop, two on tablets and phones. */
+.home-grid--social {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media screen and (min-width: 900px) {
+  .home-grid--social {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* A break before the accounts: four small squares, centred, in the muted
+   colour, so it doesn't read as another section heading's rule. A 4px
+   square every 16px. */
+.home-divider {
+  height: 4px;
+  width: 52px; /* three 16px steps and the last square */
+  margin: 4.5rem auto 3.5rem;
+  border: 0;
+  background: linear-gradient(to right, var(--home-muted) 4px, transparent 4px) 0 0 / 16px 4px repeat-x;
+  opacity: 0.8;
+}
+
+/* A list that grows open and shut (the essays' "Show all"): rows 0fr to
+   1fr, fading; its rows then fade in one after another. */
+.home-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 360ms ease, opacity 240ms ease;
+}
+
+.home-collapse > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.home-collapse--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-collapse--open .home-rows > li {
+    animation: home-row-in 260ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 30ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-collapse {
+    transition: none;
+  }
+}
+
+@keyframes home-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35rem);
+  }
+}
+
 .home-grid > li {
   display: flex;
   background: var(--home-ground);

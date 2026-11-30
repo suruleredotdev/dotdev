@@ -34,20 +34,9 @@ const formatDay = (isoDate: string) =>
 const clip = (text: string | undefined, max: number) =>
   text && text.length > max ? text.substring(0, max - 3) + "..." : text;
 
-/** "Essays · Tools · Areas" jump links under the intro. */
-export const SectionLinks = ({
-  links,
-}: {
-  links: { id: string; label: string }[];
-}) => (
-  <nav aria-label="On this page" className="home-jump">
-    {links.map((l) => (
-      <a key={l.id} href={`#${l.id}`}>
-        {l.label} ↓
-      </a>
-    ))}
-  </nav>
-);
+/** Anchor for an archive area, e.g. "area-historiography". */
+export const areaAnchor = (name: string) =>
+  "area-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Section title row; sticks to the top while its section is on screen. */
 const SectionHead = ({
@@ -270,7 +259,7 @@ export const ArchivesSection = ({
     {/* One area per row, its blocks in a horizontal strip. */}
     <ul className="home-grid home-grid--areas">
       {areas.map((area, i) => (
-        <AreaCard key={i} id={`area-${i}`} area={area} config={config} />
+        <AreaCard key={i} id={areaAnchor(area.name)} area={area} config={config} />
       ))}
     </ul>
   </section>
@@ -297,7 +286,7 @@ const AreaCard = ({
   const bodyId = `${id}-body`;
 
   return (
-    <li className={`home-area${open ? " home-area--open" : ""}`}>
+    <li className={`home-area${open ? " home-area--open" : ""}`} id={id}>
       <div className="home-area-head">
         <h3 className="home-tile-title">{area.name}</h3>
         {area.subtitle && (

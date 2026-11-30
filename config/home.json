@@ -46,13 +46,15 @@
     "profileUrl": "https://www.are.na/korede-aderele",
     "profileLinkLabel": "All channels on Are.na",
     "channelLinkLabel": "See all ({count})",
-    "previewBlocks": 4,
-    "expandedBlocks": 12,
+    "previewBlocks": 3,
+    "expandedBlocks": 7,
     "showMoreLabel": "Show more",
     "showFewerLabel": "Show less",
     "summaryLabel": "Summary",
     "summaryNote": "Generated summary of recent blocks",
     "summaryUpdatedLabel": "Last updated",
+    "previewTileLabel": "Preview",
+    "previewTileLink": "Click to see all",
     "areas": [
       {
         "name": "Historiography",

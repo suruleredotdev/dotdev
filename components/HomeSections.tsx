@@ -36,7 +36,11 @@ const clip = (text: string | undefined, max: number) =>
 
 /** Anchor for an archive area, e.g. "area-historiography". */
 export const areaAnchor = (name: string) =>
-  "area-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  "area-" +
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 /** Section title row; sticks to the top while its section is on screen. */
 const SectionHead = ({
@@ -259,7 +263,12 @@ export const ArchivesSection = ({
     {/* One area per row, its blocks in a horizontal strip. */}
     <ul className="home-grid home-grid--areas">
       {areas.map((area, i) => (
-        <AreaCard key={i} id={areaAnchor(area.name)} area={area} config={config} />
+        <AreaCard
+          key={i}
+          id={areaAnchor(area.name)}
+          area={area}
+          config={config}
+        />
       ))}
     </ul>
   </section>
@@ -363,6 +372,25 @@ const AreaCard = ({
                 </a>
               </li>
             ))}
+            {/* Last: a square that says this is a preview and opens the
+                full channel (the first, when an area has several). */}
+            {area.channels.length > 0 && (
+              <li key="all">
+                <a
+                  className="home-block home-block--all"
+                  href={area.channels[0].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="home-block-all-label">
+                    {config.previewTileLabel}
+                  </span>
+                  <span>
+                    {config.previewTileLink} <ExternalLinkIcon />
+                  </span>
+                </a>
+              </li>
+            )}
           </ul>
         )}
 
@@ -388,7 +416,8 @@ const AreaCard = ({
                 <span className="home-area-summary-note">
                   {config.summaryNote}
                   <br />
-                  {config.summaryUpdatedLabel} {formatDay(area.summary.generatedAt)}
+                  {config.summaryUpdatedLabel}{" "}
+                  {formatDay(area.summary.generatedAt)}
                 </span>
               </aside>
             </div>

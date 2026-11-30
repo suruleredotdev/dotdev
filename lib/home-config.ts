@@ -72,6 +72,9 @@ export interface HomeConfig {
     summaryNote: string;
     /** Before the date the summary was generated, e.g. "Last updated". */
     summaryUpdatedLabel: string;
+    /** The last square of an area's blocks, linking to its channel. */
+    previewTileLabel: string;
+    previewTileLink: string;
     areas: HomeArea[];
   };
 }
@@ -130,6 +133,8 @@ export function validateHomeConfig(raw: unknown): HomeConfig {
       summaryLabel: c.string(archives.summaryLabel, "archives.summaryLabel"),
       summaryNote: c.string(archives.summaryNote, "archives.summaryNote"),
       summaryUpdatedLabel: c.string(archives.summaryUpdatedLabel, "archives.summaryUpdatedLabel"),
+      previewTileLabel: c.string(archives.previewTileLabel, "archives.previewTileLabel"),
+      previewTileLink: c.string(archives.previewTileLink, "archives.previewTileLink"),
       areas: c.array(archives.areas, "archives.areas").map((item, i) => {
         const at = `archives.areas[${i}]`;
         const area = c.object(item, at);

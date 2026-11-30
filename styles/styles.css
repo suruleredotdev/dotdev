@@ -498,7 +498,7 @@ body.DARK {
 /* A horizontal strip: square tiles, the newest wider, scrolling sideways
    when there are more than fit. */
 .home-blocks {
-  --tile: 8.5rem;
+  --tile: 8rem;
   display: flex;
   gap: 4px;
   margin: 0;
@@ -574,6 +574,50 @@ body.DARK {
 .home-block:hover .home-block-caption,
 .home-block:focus-visible .home-block-caption {
   white-space: normal;
+}
+
+/* Open, the strip wraps into rows instead of scrolling: equal square
+   tiles (the lead too) stretched to fill the width. Four across on
+   desktop, so 7 blocks and the "see all" square make two rows. */
+.home-area--open .home-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr));
+  overflow: visible;
+}
+
+.home-area--open .home-block {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+
+/* "Preview / Click to see all": dashed, as an available link. */
+.LIGHT a.home-block--all,
+.DARK a.home-block--all {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.6rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--home-ink);
+  background: var(--home-ground);
+  border: 1px dashed var(--home-muted);
+}
+
+.LIGHT a.home-block--all:hover,
+.DARK a.home-block--all:hover,
+a.home-block--all:focus-visible {
+  border-color: var(--accent-color);
+}
+
+.home-block-all-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--home-muted);
 }
 
 /* Each area is a row: name and channels on the left, then its blocks,

@@ -511,25 +511,38 @@ body.DARK {
   list-style: none;
 }
 
-/* The newest block leads across the card; the rest sit two across. */
+/* A horizontal strip: square tiles, the newest wider, scrolling sideways
+   when there are more than fit. */
 .home-blocks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  --tile: 8.5rem;
+  display: flex;
   gap: 4px;
   margin: 0;
-  padding: 0;
+  padding: 0 0 2px;
   list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
 }
 
-.home-blocks > li:first-child {
-  grid-column: 1 / -1;
+.home-blocks > li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+@media screen and (max-width: 600px) {
+  .home-blocks {
+    --tile: 7rem;
+  }
 }
 
 .home-block {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 1;
+  width: var(--tile);
+  height: var(--tile);
   overflow: hidden;
   padding: 0.25rem;
   font-size: 0.65rem;
@@ -549,7 +562,7 @@ body.DARK {
 }
 
 .home-block--lead {
-  aspect-ratio: 16 / 10;
+  width: calc(var(--tile) * 1.6);
 }
 
 /* One line of title along the bottom of each image, on solid ground so it
@@ -579,50 +592,69 @@ body.DARK {
   white-space: normal;
 }
 
-/* An expanded area takes the whole row: more blocks, four across with the
-   lead two by two, and its summary beside them. Narrower, the two stack. */
+/* Each area is a row: name and channels on the left, then its blocks,
+   summary and "Show more". Stacked on narrower screens. */
+.home-grid--areas {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .home-area-body {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-}
-
-.home-grid > li.home-area--open {
-  grid-column: 1 / -1;
+  gap: 0.6rem;
+  min-width: 0;
 }
 
 @media screen and (min-width: 1200px) {
-  .home-area--open .home-blocks {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .home-area--open .home-blocks > li:first-child {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-
-  .home-area--open .home-block--lead {
-    aspect-ratio: 1;
-    height: 100%;
-  }
-
-  .home-area--open .home-area-body {
+  .home-grid > li.home-area {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+    grid-template-columns: 12rem minmax(0, 1fr);
     align-items: start;
-    gap: 1rem;
+    column-gap: 1.25rem;
   }
+}
 
-  .home-area--open .home-area-summary {
-    grid-column: 2;
-    grid-row: 1;
-    position: sticky;
-    top: 5rem;
+/* Opening grows the summary from nothing (0fr to 1fr rows), and the
+   blocks it adds fade in from the right, one after another. */
+.home-area-summary-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 320ms ease, opacity 220ms ease;
+}
+
+.home-area-summary-wrap > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.home-area--open .home-area-summary-wrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Closed, it's out of the way: the gap above it collapses too. */
+.home-area:not(.home-area--open) .home-area-summary-wrap {
+  margin-top: -0.6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-block-added {
+    animation: home-block-in 280ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 40ms);
   }
+}
 
-  .home-area--open .home-blocks {
-    grid-column: 1;
-    grid-row: 1;
+@media (prefers-reduced-motion: reduce) {
+  .home-area-summary-wrap {
+    transition: none;
+  }
+}
+
+@keyframes home-block-in {
+  from {
+    opacity: 0;
+    transform: translateX(0.75rem);
   }
 }
 
@@ -636,6 +668,7 @@ body.DARK {
 }
 
 .home-area-summary p {
+  max-width: 68ch;
   margin: 0;
   font-size: 0.85rem;
   line-height: 1.5;

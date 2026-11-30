@@ -56,8 +56,6 @@ export interface HomeConfig {
   };
   archives: {
     title: string;
-    /** Areas per row on desktop; 0 fits as many as the width allows. */
-    columns: number;
     intro: string;
     profileUrl: string;
     profileLinkLabel: string;
@@ -119,7 +117,6 @@ export function validateHomeConfig(raw: unknown): HomeConfig {
     },
     archives: {
       title: c.string(archives.title, "archives.title"),
-      columns: c.count(archives.columns, "archives.columns"),
       intro: c.string(archives.intro, "archives.intro"),
       profileUrl: c.url(archives.profileUrl, "archives.profileUrl"),
       profileLinkLabel: c.string(archives.profileLinkLabel, "archives.profileLinkLabel"),

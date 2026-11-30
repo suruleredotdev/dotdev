@@ -65,7 +65,10 @@ const SectionHead = ({
  */
 const gridColumns = (columns: number) =>
   columns > 0
-    ? { className: " home-grid--cols", style: { ["--home-cols" as any]: columns } as React.CSSProperties }
+    ? {
+        className: " home-grid--cols",
+        style: { ["--home-cols" as any]: columns } as React.CSSProperties,
+      }
     : { className: "", style: undefined };
 
 const ToggleButton = ({
@@ -125,7 +128,11 @@ export const EssaysSection = ({
   const earlier = essays.slice(config.previewCount);
 
   return (
-    <section id="essays" aria-labelledby="essays-title" className="home-section">
+    <section
+      id="essays"
+      aria-labelledby="essays-title"
+      className="home-section"
+    >
       <SectionHead id="essays" title={config.title}>
         <a
           className="home-head-link"
@@ -156,7 +163,9 @@ export const EssaysSection = ({
                 {essay.isExternal && <ExternalLinkIcon />}
               </span>
               {essay.description && (
-                <span className="home-tile-text">{clip(essay.description, 200)}</span>
+                <span className="home-tile-text">
+                  {clip(essay.description, 200)}
+                </span>
               )}
             </EssayLink>
           </li>
@@ -173,7 +182,9 @@ export const EssaysSection = ({
                   {essay.isExternal && <ExternalLinkIcon />}
                 </span>
                 {essay.description && (
-                  <span className="home-row-text">{clip(essay.description, 140)}</span>
+                  <span className="home-row-text">
+                    {clip(essay.description, 140)}
+                  </span>
                 )}
                 <span className="home-meta">{formatDate(essay.published)}</span>
               </EssayLink>
@@ -189,18 +200,32 @@ export const ToolsSection = ({ config }: { config: HomeConfig["tools"] }) => (
   <section id="tools" aria-labelledby="tools-title" className="home-section">
     <SectionHead id="tools" title={config.title} />
     <ul
-      className={"home-grid home-grid--tools" + gridColumns(config.columns).className}
+      className={
+        "home-grid home-grid--tools" + gridColumns(config.columns).className
+      }
       style={gridColumns(config.columns).style}
     >
       {config.items.map((tool, i) => (
         <li key={i}>
-          <a className="home-tile home-tile--media" href={tool.url} target="_blank" rel="noopener noreferrer">
-            <img className="home-tile-image" src={tool.image} alt="" loading="lazy" />
+          <a
+            className="home-tile home-tile--media"
+            href={tool.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              className="home-tile-image"
+              src={tool.image}
+              alt=""
+              loading="lazy"
+            />
             <span className="home-tile-body">
               <span className="home-tile-title">
                 {tool.title} <ExternalLinkIcon />
               </span>
-              <span className="home-tile-text">{clip(tool.description, 200)}</span>
+              <span className="home-tile-text">
+                {clip(tool.description, 200)}
+              </span>
             </span>
           </a>
         </li>
@@ -216,18 +241,25 @@ export const ArchivesSection = ({
   areas: ResearchArea[];
   config: HomeConfig["archives"];
 }) => (
-  <section id="archives" aria-labelledby="archives-title" className="home-section">
+  <section
+    id="archives"
+    aria-labelledby="archives-title"
+    className="home-section"
+  >
     <SectionHead id="archives" title={config.title}>
-      <a className="home-head-link" href={config.profileUrl} target="_blank" rel="noopener noreferrer">
+      <a
+        className="home-head-link"
+        href={config.profileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {config.profileLinkLabel} <ExternalLinkIcon />
       </a>
     </SectionHead>
     <p className="home-intro">{config.intro}</p>
 
-    <ul
-      className={"home-grid home-grid--areas" + gridColumns(config.columns).className}
-      style={gridColumns(config.columns).style}
-    >
+    {/* One area per row, its blocks in a horizontal strip. */}
+    <ul className="home-grid home-grid--areas">
       {areas.map((area, i) => (
         <AreaCard key={i} id={`area-${i}`} area={area} config={config} />
       ))}
@@ -236,9 +268,10 @@ export const ArchivesSection = ({
 );
 
 /**
- * One research area. "Show more" opens it in place: it takes the whole row,
- * shows more of its blocks and, when one has been generated, a short AI
- * summary of the area alongside.
+ * One research area, as a row: its name and channels, then its newest blocks
+ * in a horizontal strip. "Show more" adds blocks to the strip (they fade in
+ * from the right) and opens the area's AI summary below it, when one has
+ * been generated.
  */
 const AreaCard = ({
   id,
@@ -250,23 +283,17 @@ const AreaCard = ({
   config: HomeConfig["archives"];
 }) => {
   const [open, setOpen] = React.useState(false);
-  const ref = React.useRef<HTMLLIElement>(null);
-  const toggled = React.useRef(false);
   const shown = open ? config.expandedBlocks : config.previewBlocks;
   const hasMore = area.blocks.length > config.previewBlocks || !!area.summary;
   const bodyId = `${id}-body`;
 
-  // Opening or closing can move the card to another row; keep it in view.
-  React.useEffect(() => {
-    if (!toggled.current) return;
-    ref.current?.scrollIntoView({ block: "nearest" });
-  }, [open]);
-
   return (
-    <li ref={ref} className={`home-area${open ? " home-area--open" : ""}`}>
+    <li className={`home-area${open ? " home-area--open" : ""}`}>
       <div className="home-area-head">
         <h3 className="home-tile-title">{area.name}</h3>
-        {area.subtitle && <span className="home-tile-text">{area.subtitle}</span>}
+        {area.subtitle && (
+          <span className="home-tile-text">{area.subtitle}</span>
+        )}
         {/* One channel: "See all (N)". Several: one link per channel. */}
         {area.channels.length === 1 && (
           <a
@@ -275,7 +302,8 @@ const AreaCard = ({
             target="_blank"
             rel="noopener noreferrer"
           >
-            {fillCount(config.channelLinkLabel, area.channels[0].blockCount)} <ExternalLinkIcon />
+            {fillCount(config.channelLinkLabel, area.channels[0].blockCount)}{" "}
+            <ExternalLinkIcon />
           </a>
         )}
         {area.channels.length > 1 && (
@@ -301,28 +329,24 @@ const AreaCard = ({
       </div>
 
       <div className="home-area-body" id={bodyId}>
-        {open && area.summary && (
-          <aside className="home-area-summary" aria-label={`${config.summaryLabel}: ${area.name}`}>
-            <span className="home-area-summary-label">{config.summaryLabel}</span>
-            <p>{area.summary.summary}</p>
-            {area.summary.themes.length > 0 && (
-              <ul className="home-area-themes">
-                {area.summary.themes.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            )}
-            <span className="home-area-summary-note">
-              {fillCount(config.summaryNote, area.summary.blocksRead)} · {area.summary.generatedAt}
-            </span>
-          </aside>
-        )}
-
         {area.blocks.length > 0 && (
           <ul className="home-blocks">
             {area.blocks.slice(0, shown).map((block, j) => (
-              <li key={block.id}>
-                {/* The newest block leads, larger; each image carries its
+              <li
+                key={block.id}
+                // Blocks added by "Show more" fade in one after another.
+                className={
+                  j >= config.previewBlocks ? "home-block-added" : undefined
+                }
+                style={
+                  j >= config.previewBlocks
+                    ? ({
+                        "--i": j - config.previewBlocks,
+                      } as React.CSSProperties)
+                    : undefined
+                }
+              >
+                {/* The newest block leads, wider; each image carries its
                     title in a caption strip, so you know what it opens. */}
                 <a
                   className={`home-block${j === 0 ? " home-block--lead" : ""}`}
@@ -343,33 +367,59 @@ const AreaCard = ({
             ))}
           </ul>
         )}
-      </div>
-      {hasMore && (
-        <button
-          type="button"
-          className="home-more home-more--small"
-          aria-expanded={open}
-          aria-controls={bodyId}
-          onClick={() => {
-            toggled.current = true;
-            setOpen(!open);
-          }}
-        >
-          {open ? `${config.showFewerLabel} ↑` : `${config.showMoreLabel} ↓`}
-        </button>
-      )}
 
-      {area.links.length > 0 && (
-        <ul className="home-area-links">
-          {area.links.map((link, j) => (
-            <li key={j}>
-              <a href={link.url} target="_blank" rel="noopener noreferrer">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+        {/* Always rendered, so opening can grow it smoothly from nothing. */}
+        {area.summary && (
+          <div className="home-area-summary-wrap" aria-hidden={!open}>
+            <div>
+              <aside
+                className="home-area-summary"
+                aria-label={`${config.summaryLabel}: ${area.name}`}
+              >
+                <span className="home-area-summary-label">
+                  {config.summaryLabel}
+                </span>
+                <p>{area.summary.summary}</p>
+                {area.summary.themes.length > 0 && (
+                  <ul className="home-area-themes">
+                    {area.summary.themes.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                )}
+                <span className="home-area-summary-note">
+                  {fillCount(config.summaryNote, area.summary.blocksRead)} ·{" "}
+                  {area.summary.generatedAt}
+                </span>
+              </aside>
+            </div>
+          </div>
+        )}
+
+        {hasMore && (
+          <button
+            type="button"
+            className="home-more home-more--small"
+            aria-expanded={open}
+            aria-controls={bodyId}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? `${config.showFewerLabel} ↑` : `${config.showMoreLabel} ↓`}
+          </button>
+        )}
+
+        {area.links.length > 0 && (
+          <ul className="home-area-links">
+            {area.links.map((link, j) => (
+              <li key={j}>
+                <a href={link.url} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </li>
   );
 };

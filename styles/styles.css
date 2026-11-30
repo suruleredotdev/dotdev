@@ -350,14 +350,15 @@ body.DARK {
   }
 }
 
-/* A break before the accounts: three small dots, centred, in the muted
-   colour, so it doesn't read as another section heading's rule. */
+/* A break before the accounts: four small squares, centred, in the muted
+   colour, so it doesn't read as another section heading's rule. A 4px
+   square every 16px. */
 .home-divider {
   height: 4px;
-  width: 42px; /* three 14px repeats, one dot each */
+  width: 52px; /* three 16px steps and the last square */
   margin: 4.5rem auto 3.5rem;
   border: 0;
-  background: radial-gradient(circle, var(--home-muted) 1.5px, transparent 2px) 0 50% / 14px 4px repeat-x;
+  background: linear-gradient(to right, var(--home-muted) 4px, transparent 4px) 0 0 / 16px 4px repeat-x;
   opacity: 0.8;
 }
 

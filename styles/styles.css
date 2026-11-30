@@ -339,6 +339,26 @@ body.DARK {
   }
 }
 
+/* Accounts elsewhere: four across on desktop, two on tablets and phones. */
+.home-grid--social {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media screen and (min-width: 900px) {
+  .home-grid--social {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* A hairline and clear space between the page's sections and the links
+   to elsewhere. */
+.home-divider {
+  height: 0;
+  margin: 4rem 0 3rem;
+  border: 0;
+  border-top: 1px solid var(--home-line);
+}
+
 .home-grid > li {
   display: flex;
   background: var(--home-ground);

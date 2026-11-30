@@ -89,5 +89,35 @@
         "links": []
       }
     ]
+  },
+  "social": {
+    "title": "ELSEWHERE",
+    "intro": "Follow the studio's work as it's published.",
+    "links": [
+      {
+        "label": "Substack",
+        "handle": "suruleredotdev",
+        "url": "https://suruleredotdev.substack.com/",
+        "note": "Essays and notes, by email"
+      },
+      {
+        "label": "Are.na",
+        "handle": "korede-aderele",
+        "url": "https://www.are.na/korede-aderele",
+        "note": "The research archives, channel by channel"
+      },
+      {
+        "label": "Instagram",
+        "handle": "@suruleredotdev",
+        "url": "https://www.instagram.com/suruleredotdev/",
+        "note": "Artifacts and images from the research"
+      },
+      {
+        "label": "X",
+        "handle": "@suruleredotdev",
+        "url": "https://x.com/suruleredotdev",
+        "note": "Updates, links and threads"
+      }
+    ]
   }
 }

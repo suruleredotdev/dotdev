@@ -435,3 +435,39 @@ const AreaCard = ({
     </li>
   );
 };
+
+/**
+ * The studio's accounts elsewhere, after a divider at the bottom of the
+ * homepage: one small card per account, with what's posted there.
+ */
+export const SocialSection = ({ config }: { config: HomeConfig["social"] }) => (
+  <>
+    <hr className="home-divider" />
+    <section
+      id="elsewhere"
+      aria-labelledby="elsewhere-title"
+      className="home-section"
+    >
+      <SectionHead id="elsewhere" title={config.title} />
+      <p className="home-intro">{config.intro}</p>
+      <ul className="home-grid home-grid--social">
+        {config.links.map((link) => (
+          <li key={link.url}>
+            <a
+              className="home-tile"
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="home-tile-title">
+                {link.label} <ExternalLinkIcon />
+              </span>
+              <span className="home-meta">{link.handle}</span>
+              <span className="home-tile-text">{link.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </>
+);

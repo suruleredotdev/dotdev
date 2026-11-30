@@ -76,6 +76,22 @@ export interface HomeConfig {
     previewLabel: string;
     areas: HomeArea[];
   };
+  /** Accounts elsewhere, below a divider at the bottom of the homepage. */
+  social: {
+    title: string;
+    intro: string;
+    links: HomeSocialLink[];
+  };
+}
+
+export interface HomeSocialLink {
+  /** The service, e.g. "Substack". */
+  label: string;
+  /** How the account reads there, e.g. "@suruleredotdev". */
+  handle: string;
+  url: string;
+  /** One line on what's posted there. */
+  note: string;
 }
 
 export const homeConfigPath = path.join(process.cwd(), "config", "home.json");
@@ -92,6 +108,7 @@ export function validateHomeConfig(raw: unknown): HomeConfig {
   const essays = c.object(root.essays, "essays");
   const tools = c.object(root.tools, "tools");
   const archives = c.object(root.archives, "archives");
+  const social = c.object(root.social, "social");
 
   const config: HomeConfig = {
     hero: {
@@ -100,7 +117,10 @@ export function validateHomeConfig(raw: unknown): HomeConfig {
     },
     essays: {
       title: c.string(essays.title, "essays.title"),
-      substackLinkLabel: c.string(essays.substackLinkLabel, "essays.substackLinkLabel"),
+      substackLinkLabel: c.string(
+        essays.substackLinkLabel,
+        "essays.substackLinkLabel"
+      ),
       previewCount: c.count(essays.previewCount, "essays.previewCount"),
       showAllLabel: c.string(essays.showAllLabel, "essays.showAllLabel"),
       showFewerLabel: c.string(essays.showFewerLabel, "essays.showFewerLabel"),
@@ -123,15 +143,30 @@ export function validateHomeConfig(raw: unknown): HomeConfig {
       title: c.string(archives.title, "archives.title"),
       intro: c.string(archives.intro, "archives.intro"),
       profileUrl: c.url(archives.profileUrl, "archives.profileUrl"),
-      profileLinkLabel: c.string(archives.profileLinkLabel, "archives.profileLinkLabel"),
-      channelLinkLabel: c.string(archives.channelLinkLabel, "archives.channelLinkLabel"),
+      profileLinkLabel: c.string(
+        archives.profileLinkLabel,
+        "archives.profileLinkLabel"
+      ),
+      channelLinkLabel: c.string(
+        archives.channelLinkLabel,
+        "archives.channelLinkLabel"
+      ),
       previewBlocks: c.count(archives.previewBlocks, "archives.previewBlocks"),
-      expandedBlocks: c.count(archives.expandedBlocks, "archives.expandedBlocks"),
+      expandedBlocks: c.count(
+        archives.expandedBlocks,
+        "archives.expandedBlocks"
+      ),
       showMoreLabel: c.string(archives.showMoreLabel, "archives.showMoreLabel"),
-      showFewerLabel: c.string(archives.showFewerLabel, "archives.showFewerLabel"),
+      showFewerLabel: c.string(
+        archives.showFewerLabel,
+        "archives.showFewerLabel"
+      ),
       summaryLabel: c.string(archives.summaryLabel, "archives.summaryLabel"),
       summaryNote: c.string(archives.summaryNote, "archives.summaryNote"),
-      summaryUpdatedLabel: c.string(archives.summaryUpdatedLabel, "archives.summaryUpdatedLabel"),
+      summaryUpdatedLabel: c.string(
+        archives.summaryUpdatedLabel,
+        "archives.summaryUpdatedLabel"
+      ),
       previewLabel: c.string(archives.previewLabel, "archives.previewLabel"),
       areas: c.array(archives.areas, "archives.areas").map((item, i) => {
         const at = `archives.areas[${i}]`;
@@ -143,9 +178,13 @@ export function validateHomeConfig(raw: unknown): HomeConfig {
             : {}),
           // `channel` (one) is still accepted alongside `channels` (several).
           channels: [
-            ...(area.channel !== undefined ? [c.string(area.channel, `${at}.channel`)] : []),
+            ...(area.channel !== undefined
+              ? [c.string(area.channel, `${at}.channel`)]
+              : []),
             ...(area.channels !== undefined
-              ? c.array(area.channels, `${at}.channels`).map((v, j) => c.string(v, `${at}.channels[${j}]`))
+              ? c
+                  .array(area.channels, `${at}.channels`)
+                  .map((v, j) => c.string(v, `${at}.channels[${j}]`))
               : []),
           ],
           links: c.array(area.links, `${at}.links`).map((l, j) => {
@@ -156,6 +195,20 @@ export function validateHomeConfig(raw: unknown): HomeConfig {
               url: c.url(link.url, `${linkAt}.url`),
             };
           }),
+        };
+      }),
+    },
+    social: {
+      title: c.string(social.title, "social.title"),
+      intro: c.string(social.intro, "social.intro"),
+      links: c.array(social.links, "social.links").map((item, i) => {
+        const at = `social.links[${i}]`;
+        const link = c.object(item, at);
+        return {
+          label: c.string(link.label, `${at}.label`),
+          handle: c.string(link.handle, `${at}.handle`),
+          url: c.url(link.url, `${at}.url`),
+          note: c.string(link.note, `${at}.note`),
         };
       }),
     },
@@ -197,12 +250,14 @@ class Checker {
 
   url(value: unknown, at: string): string {
     const s = this.string(value, at);
-    if (s && !/^https?:\/\//.test(s)) this.errors.push(`${at} should start with https://`);
+    if (s && !/^https?:\/\//.test(s))
+      this.errors.push(`${at} should start with https://`);
     return s;
   }
 
   count(value: unknown, at: string): number {
-    if (Number.isInteger(value) && (value as number) >= 0) return value as number;
+    if (Number.isInteger(value) && (value as number) >= 0)
+      return value as number;
     this.errors.push(`${at} should be a whole number, 0 or more`);
     return 0;
   }
@@ -214,7 +269,9 @@ class Checker {
   throwIfErrors() {
     if (this.errors.length) {
       throw new Error(
-        `${this.file} has ${this.errors.length} problem(s):\n- ${this.errors.join("\n- ")}`
+        `${this.file} has ${
+          this.errors.length
+        } problem(s):\n- ${this.errors.join("\n- ")}`
       );
     }
   }

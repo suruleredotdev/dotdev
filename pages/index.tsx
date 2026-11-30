@@ -21,6 +21,7 @@ import {
   EssaysSection,
   HomeEssay,
   ToolsSection,
+  SocialSection,
   areaAnchor,
 } from "components/HomeSections";
 import { SideNav } from "components/SideNav";
@@ -135,6 +136,7 @@ export const HomePageContent: React.FC<HomePageContentProps> = ({
               { label: sentenceCase(home.tools.title), href: "#tools" },
               { label: sentenceCase(home.archives.title), href: "#archives" },
               ...areas.map((area) => ({ label: area.name, href: `#${areaAnchor(area.name)}`, level: 1 })),
+              { label: sentenceCase(home.social.title), href: "#elsewhere" },
             ],
           },
         ]}
@@ -162,6 +164,8 @@ export const HomePageContent: React.FC<HomePageContentProps> = ({
       <ToolsSection config={home.tools} />
 
       <ArchivesSection areas={areas} config={home.archives} />
+
+      <SocialSection config={home.social} />
     </div>
   );
 };

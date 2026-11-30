@@ -671,6 +671,52 @@ body.DARK {
   }
 }
 
+/* With room in the right margin, the list floats there as a margin note:
+   level with where it sits in the page, then held in view while you read
+   (the rail is sticky within the page), tied to the page by a hairline.
+   It slides in on load, unless reduced motion is set. */
+@media screen and (min-width: 1460px) {
+  .side-nav-rail {
+    position: sticky;
+    top: 8rem;
+    z-index: 20;
+    height: 0;
+    /* Out through #content's padding (tachyons pa5-ns, on the homepage and
+       essays alike), so the gap is measured from the page's visible edge. */
+    margin-right: -4rem;
+  }
+
+  .side-nav {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--side-nav-gap, 1.5rem));
+    width: 15rem;
+  }
+
+  /* On the rail, not the list: the list scrolls, which would clip it. */
+  .side-nav-rail::before {
+    content: "";
+    position: absolute;
+    top: 1.1rem;
+    left: 100%;
+    width: var(--side-nav-gap, 1.5rem);
+    border-top: 1px solid var(--home-line);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .side-nav {
+      animation: side-nav-in 260ms ease-out both;
+    }
+  }
+}
+
+@keyframes side-nav-in {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+}
+
 @media screen and (max-width: 59.99em) {
   .side-nav {
     display: none;

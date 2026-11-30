@@ -4,9 +4,11 @@ import * as React from "react";
  * A floating side panel for finding your way around a page: where you are on
  * the site (Essays · Tools · Archives) and, on an essay, its headings.
  *
- * Wide screens: a fixed column in the page margin, in the spirit of the side
- * notes on v1.surulere.dev (left-hand here: it's the margin with room at
- * every desktop width). As you scroll, the section you're reading is marked.
+ * Wide screens: a margin note to the right of the page, in the spirit of the
+ * side notes on v1.surulere.dev. It starts level with where it's placed in
+ * the page and then stays in view as you scroll, until the page ends. Where
+ * the right margin is too narrow, it's a fixed column in the left margin.
+ * Either way, the section you're reading is marked as you scroll.
  * Narrow screens: a "Contents" button in the bottom-right corner opens the
  * same list as a small panel.
  *
@@ -67,30 +69,39 @@ export const SideNav = ({
       >
         {open ? "Close" : label}
       </button>
-      <nav
-        id={panelId}
-        aria-label={label}
-        className={`side-nav${open ? " side-nav--open" : ""}`}
-      >
-        {visible.map((group) => (
-          <div key={group.title} className="side-nav-group">
-            <span className="side-nav-title">{group.title}</span>
-            <ul>
-              {group.items.map((item) => (
-                <li key={item.href} className={`side-nav-level-${item.level ?? 0}`}>
-                  <a
-                    href={item.href}
-                    aria-current={current === item.href ? "location" : undefined}
-                    onClick={() => setOpen(false)}
+      {/* The rail is a zero-height sticky line in the page flow; the list
+          hangs off it into the margin. */}
+      <div className="side-nav-rail">
+        <nav
+          id={panelId}
+          aria-label={label}
+          className={`side-nav${open ? " side-nav--open" : ""}`}
+        >
+          {visible.map((group) => (
+            <div key={group.title} className="side-nav-group">
+              <span className="side-nav-title">{group.title}</span>
+              <ul>
+                {group.items.map((item) => (
+                  <li
+                    key={item.href}
+                    className={`side-nav-level-${item.level ?? 0}`}
                   >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </nav>
+                    <a
+                      href={item.href}
+                      aria-current={
+                        current === item.href ? "location" : undefined
+                      }
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
     </>
   );
 };

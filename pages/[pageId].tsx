@@ -67,9 +67,9 @@ export default function DynamicPostPage(props: PageProps) {
         rootPageBlock={block}
       >
         <SideNav
-          // An essay's own headings, once it has enough to be worth listing;
+          // An essay's own headings, whenever it has any;
           // otherwise just the way home and back to the top.
-          groups={headings.length >= 2 ? [{ title: "Contents", items: headings }] : []}
+          groups={headings.length > 0 ? [{ title: "Contents", items: headings }] : []}
           links={[
             { label: "← Home", href: `${basePath}/` },
             { label: "↑ Top", href: "#" },

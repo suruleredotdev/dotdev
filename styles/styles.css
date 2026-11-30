@@ -495,25 +495,38 @@ body.DARK {
   list-style: none;
 }
 
-/* The newest block leads across the card; the rest sit two across. */
+/* A horizontal strip: square tiles, the newest wider, scrolling sideways
+   when there are more than fit. */
 .home-blocks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  --tile: 8rem;
+  display: flex;
   gap: 4px;
   margin: 0;
-  padding: 0;
+  padding: 0 0 2px;
   list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
 }
 
-.home-blocks > li:first-child {
-  grid-column: 1 / -1;
+.home-blocks > li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+@media screen and (max-width: 600px) {
+  .home-blocks {
+    --tile: 7rem;
+  }
 }
 
 .home-block {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 1;
+  width: var(--tile);
+  height: var(--tile);
   overflow: hidden;
   padding: 0.25rem;
   font-size: 0.65rem;
@@ -533,7 +546,7 @@ body.DARK {
 }
 
 .home-block--lead {
-  aspect-ratio: 16 / 10;
+  width: calc(var(--tile) * 1.6);
 }
 
 /* One line of title along the bottom of each image, on solid ground so it
@@ -561,6 +574,138 @@ body.DARK {
 .home-block:hover .home-block-caption,
 .home-block:focus-visible .home-block-caption {
   white-space: normal;
+}
+
+/* "PREVIEW" sits just above the blocks, as "SUMMARY" does in its box. */
+.home-area-body > .home-area-summary-label {
+  margin-bottom: -0.25rem;
+}
+
+/* Open, the strip wraps into rows instead of scrolling: equal square
+   tiles (the lead too) stretched to fill the width. Four across on
+   desktop, so 8 blocks make two rows. */
+.home-area--open .home-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr));
+  overflow: visible;
+}
+
+.home-area--open .home-block {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+
+/* Each area is a row: name and channels on the left, then its blocks,
+   summary and "Show more". Stacked on narrower screens. */
+.home-grid--areas {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.home-area-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+@media screen and (min-width: 1200px) {
+  .home-grid > li.home-area {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 1.25rem;
+  }
+}
+
+/* Opening grows the summary from nothing (0fr to 1fr rows), and the
+   blocks it adds fade in from the right, one after another. */
+.home-area-summary-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 320ms ease, opacity 220ms ease;
+}
+
+.home-area-summary-wrap > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.home-area--open .home-area-summary-wrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Closed, it's out of the way: the gap above it collapses too. */
+.home-area:not(.home-area--open) .home-area-summary-wrap {
+  margin-top: -0.6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-block-added {
+    animation: home-block-in 280ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-area-summary-wrap {
+    transition: none;
+  }
+}
+
+@keyframes home-block-in {
+  from {
+    opacity: 0;
+    transform: translateX(0.75rem);
+  }
+}
+
+.home-area-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--home-line);
+  background: var(--home-ground);
+}
+
+.home-area-summary p {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--home-text);
+}
+
+.home-area-summary-label,
+.home-area-summary-note {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  color: var(--home-muted);
+}
+
+.home-area-summary-label {
+  text-transform: uppercase;
+}
+
+/* Themes are labels, not links: solid hairline, no accent. */
+.home-area-themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-area-themes li {
+  padding: 1px 6px 2px;
+  border: 1px solid var(--home-line);
+  font-size: 0.7rem;
+  color: var(--home-text);
 }
 
 /* Titles often wrap: keep a title's own lines close and put clear space

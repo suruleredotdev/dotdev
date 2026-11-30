@@ -42,15 +42,18 @@
   },
   "archives": {
     "title": "ARCHIVES",
-    "columns": 2,
     "intro": "Curated references for each research area, collected as Are.na channels.",
     "profileUrl": "https://www.are.na/korede-aderele",
     "profileLinkLabel": "All channels on Are.na",
     "channelLinkLabel": "See all ({count})",
-    "previewBlocks": 3,
-    "expandedBlocks": 7,
+    "previewBlocks": 4,
+    "expandedBlocks": 8,
     "showMoreLabel": "Show more",
     "showFewerLabel": "Show less",
+    "summaryLabel": "Summary",
+    "summaryNote": "Generated summary of recent blocks",
+    "summaryUpdatedLabel": "Last updated",
+    "previewLabel": "Preview",
     "areas": [
       {
         "name": "Historiography",

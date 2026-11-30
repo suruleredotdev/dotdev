@@ -56,8 +56,6 @@ export interface HomeConfig {
   };
   archives: {
     title: string;
-    /** Areas per row on desktop; 0 fits as many as the width allows. */
-    columns: number;
     intro: string;
     profileUrl: string;
     profileLinkLabel: string;
@@ -68,6 +66,14 @@ export interface HomeConfig {
     expandedBlocks: number;
     showMoreLabel: string;
     showFewerLabel: string;
+    /** Heading of the AI summary shown beside an expanded area. */
+    summaryLabel: string;
+    /** Under the summary, saying what it is. */
+    summaryNote: string;
+    /** Before the date the summary was generated, e.g. "Last updated". */
+    summaryUpdatedLabel: string;
+    /** Small label above an area's blocks, like summaryLabel. */
+    previewLabel: string;
     areas: HomeArea[];
   };
 }
@@ -115,7 +121,6 @@ export function validateHomeConfig(raw: unknown): HomeConfig {
     },
     archives: {
       title: c.string(archives.title, "archives.title"),
-      columns: c.count(archives.columns, "archives.columns"),
       intro: c.string(archives.intro, "archives.intro"),
       profileUrl: c.url(archives.profileUrl, "archives.profileUrl"),
       profileLinkLabel: c.string(archives.profileLinkLabel, "archives.profileLinkLabel"),
@@ -124,6 +129,10 @@ export function validateHomeConfig(raw: unknown): HomeConfig {
       expandedBlocks: c.count(archives.expandedBlocks, "archives.expandedBlocks"),
       showMoreLabel: c.string(archives.showMoreLabel, "archives.showMoreLabel"),
       showFewerLabel: c.string(archives.showFewerLabel, "archives.showFewerLabel"),
+      summaryLabel: c.string(archives.summaryLabel, "archives.summaryLabel"),
+      summaryNote: c.string(archives.summaryNote, "archives.summaryNote"),
+      summaryUpdatedLabel: c.string(archives.summaryUpdatedLabel, "archives.summaryUpdatedLabel"),
+      previewLabel: c.string(archives.previewLabel, "archives.previewLabel"),
       areas: c.array(archives.areas, "archives.areas").map((item, i) => {
         const at = `archives.areas[${i}]`;
         const area = c.object(item, at);

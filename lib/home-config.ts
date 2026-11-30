@@ -68,8 +68,10 @@ export interface HomeConfig {
     showFewerLabel: string;
     /** Heading of the AI summary shown beside an expanded area. */
     summaryLabel: string;
-    /** Under the summary; "{count}" is the number of blocks it was written from. */
+    /** Under the summary, saying what it is. */
     summaryNote: string;
+    /** Before the date the summary was generated, e.g. "Last updated". */
+    summaryUpdatedLabel: string;
     areas: HomeArea[];
   };
 }
@@ -127,6 +129,7 @@ export function validateHomeConfig(raw: unknown): HomeConfig {
       showFewerLabel: c.string(archives.showFewerLabel, "archives.showFewerLabel"),
       summaryLabel: c.string(archives.summaryLabel, "archives.summaryLabel"),
       summaryNote: c.string(archives.summaryNote, "archives.summaryNote"),
+      summaryUpdatedLabel: c.string(archives.summaryUpdatedLabel, "archives.summaryUpdatedLabel"),
       areas: c.array(archives.areas, "archives.areas").map((item, i) => {
         const at = `archives.areas[${i}]`;
         const area = c.object(item, at);

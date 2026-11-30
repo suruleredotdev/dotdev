@@ -22,6 +22,15 @@ const formatDate = (published: number) =>
     day: "numeric",
   });
 
+/** "2026-11-30" → "Nov 30, 2026", the same everywhere (read as UTC). */
+const formatDay = (isoDate: string) =>
+  new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
 const clip = (text: string | undefined, max: number) =>
   text && text.length > max ? text.substring(0, max - 3) + "..." : text;
 
@@ -388,8 +397,9 @@ const AreaCard = ({
                   </ul>
                 )}
                 <span className="home-area-summary-note">
-                  {fillCount(config.summaryNote, area.summary.blocksRead)} ·{" "}
-                  {area.summary.generatedAt}
+                  {config.summaryNote}
+                  <br />
+                  {config.summaryUpdatedLabel} {formatDay(area.summary.generatedAt)}
                 </span>
               </aside>
             </div>

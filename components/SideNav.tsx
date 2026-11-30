@@ -30,9 +30,12 @@ export type SideNavGroup = {
 
 export const SideNav = ({
   groups,
+  links = [],
   label = "Contents",
 }: {
   groups: SideNavGroup[];
+  /** A small row of plain links under the groups, e.g. Home and Top. */
+  links?: { label: React.ReactNode; href: string }[];
   /** Name of the navigation, and of the phone button. */
   label?: string;
 }) => {
@@ -55,7 +58,7 @@ export const SideNav = ({
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  if (visible.length === 0) return null;
+  if (visible.length === 0 && links.length === 0) return null;
 
   return (
     <>
@@ -100,6 +103,17 @@ export const SideNav = ({
               </ul>
             </div>
           ))}
+          {links.length > 0 && (
+            <ul className="side-nav-links">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} onClick={() => setOpen(false)}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </nav>
       </div>
     </>

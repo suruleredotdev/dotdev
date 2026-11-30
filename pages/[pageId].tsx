@@ -67,17 +67,12 @@ export default function DynamicPostPage(props: PageProps) {
         rootPageBlock={block}
       >
         <SideNav
-          groups={[
-            {
-              title: "surulere.dev",
-              items: [
-                { label: "Essays", href: `${basePath}/#essays` },
-                { label: "Tools", href: `${basePath}/#tools` },
-                { label: "Archives", href: `${basePath}/#archives` },
-              ],
-            },
-            // An essay's own headings, once it has enough to be worth listing.
-            ...(headings.length >= 2 ? [{ title: "Contents", items: headings }] : []),
+          // An essay's own headings, once it has enough to be worth listing;
+          // otherwise just the way home and back to the top.
+          groups={headings.length >= 2 ? [{ title: "Contents", items: headings }] : []}
+          links={[
+            { label: "← Home", href: `${basePath}/` },
+            { label: "↑ Top", href: "#" },
           ]}
         />
         <PostRenderer

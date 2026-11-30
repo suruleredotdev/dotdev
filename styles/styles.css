@@ -642,6 +642,26 @@ body.DARK {
   border-left-color: var(--accent-color);
 }
 
+/* Home / Top: a quiet row under the list, no rail or marker. */
+.side-nav .side-nav-links {
+  flex-direction: row;
+  gap: 1rem;
+  border-left: 0;
+}
+
+.side-nav-group + .side-nav-links {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--home-line);
+}
+
+.LIGHT .side-nav .side-nav-links a,
+.DARK .side-nav .side-nav-links a {
+  margin-left: 0;
+  padding: 0.2rem 0;
+  border-left: 0;
+}
+
 .side-nav-toggle {
   display: none;
 }

@@ -444,11 +444,11 @@ export const SocialSection = ({ config }: { config: HomeConfig["social"] }) => (
   <>
     <hr className="home-divider" />
     <section
-      id="follow"
-      aria-labelledby="follow-title"
+      id="connect"
+      aria-labelledby="connect-title"
       className="home-section"
     >
-      <SectionHead id="follow" title={config.title} />
+      <SectionHead id="connect" title={config.title} />
       <p className="home-intro">{config.intro}</p>
       <ul className="home-grid home-grid--social">
         {config.links.map((link) => (

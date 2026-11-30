@@ -576,9 +576,14 @@ body.DARK {
   white-space: normal;
 }
 
+/* "PREVIEW" sits just above the blocks, as "SUMMARY" does in its box. */
+.home-area-body > .home-area-summary-label {
+  margin-bottom: -0.25rem;
+}
+
 /* Open, the strip wraps into rows instead of scrolling: equal square
    tiles (the lead too) stretched to fill the width. Four across on
-   desktop, so 7 blocks and the "see all" square make two rows. */
+   desktop, so 8 blocks make two rows. */
 .home-area--open .home-blocks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr));
@@ -591,50 +596,6 @@ body.DARK {
   aspect-ratio: 1;
 }
 
-
-/* The last square: "Preview", then "See all (N)" styled like the link
-   under the area's name. The whole square is the link. */
-.LIGHT a.home-block--all,
-.DARK a.home-block--all {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 0.6rem;
-  background: var(--home-surface);
-  /* No visible border until hovered or focused. */
-  border: 1px dashed transparent;
-  transition: border-color 150ms ease;
-}
-
-.LIGHT a.home-block--all:hover,
-.DARK a.home-block--all:hover,
-a.home-block--all:focus-visible {
-  border-color: var(--home-muted);
-}
-
-.home-block-all-link {
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  line-height: 1.35;
-  white-space: nowrap;
-  color: var(--home-muted);
-  border-bottom: 1px dashed var(--home-muted);
-}
-
-a.home-block--all:hover .home-block-all-link,
-a.home-block--all:focus-visible .home-block-all-link {
-  color: var(--home-ink);
-  border-bottom-color: var(--home-ink);
-}
-
-.home-block-all-label {
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--home-muted);
-}
 
 /* Each area is a row: name and channels on the left, then its blocks,
    summary and "Show more". Stacked on narrower screens. */

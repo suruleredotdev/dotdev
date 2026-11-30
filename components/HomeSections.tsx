@@ -337,6 +337,9 @@ const AreaCard = ({
 
       <div className="home-area-body" id={bodyId}>
         {area.blocks.length > 0 && (
+          <span className="home-area-summary-label">{config.previewLabel}</span>
+        )}
+        {area.blocks.length > 0 && (
           <ul className="home-blocks">
             {area.blocks.slice(0, shown).map((block, j) => (
               <li
@@ -372,31 +375,6 @@ const AreaCard = ({
                 </a>
               </li>
             ))}
-            {/* Last: a square that says this is a preview and opens the
-                full channel (the first, when an area has several). */}
-            {area.channels.length > 0 && (
-              <li key="all">
-                <a
-                  className="home-block home-block--all"
-                  href={area.channels[0].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="home-block-all-label">
-                    {config.previewTileLabel}
-                  </span>
-                  {/* Worded and styled like the "See all" link under the
-                      area's name. */}
-                  <span className="home-block-all-link">
-                    {fillCount(
-                      config.channelLinkLabel,
-                      area.channels[0].blockCount
-                    )}{" "}
-                    <ExternalLinkIcon />
-                  </span>
-                </a>
-              </li>
-            )}
           </ul>
         )}
 

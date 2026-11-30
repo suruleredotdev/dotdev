@@ -127,7 +127,7 @@ export const HomePageContent: React.FC<HomePageContentProps> = ({
       </div>
 
       <SideNav
-        label="On this page"
+        label="Legend"
         groups={[
           {
             title: "surulere.dev",

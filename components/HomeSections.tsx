@@ -385,8 +385,14 @@ const AreaCard = ({
                   <span className="home-block-all-label">
                     {config.previewTileLabel}
                   </span>
-                  <span>
-                    {config.previewTileLink} <ExternalLinkIcon />
+                  {/* Worded and styled like the "See all" link under the
+                      area's name. */}
+                  <span className="home-block-all-link">
+                    {fillCount(
+                      config.channelLinkLabel,
+                      area.channels[0].blockCount
+                    )}{" "}
+                    <ExternalLinkIcon />
                   </span>
                 </a>
               </li>

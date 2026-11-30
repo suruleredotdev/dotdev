@@ -592,25 +592,41 @@ body.DARK {
 }
 
 
-/* "Preview / Click to see all": dashed, as an available link. */
+/* The last square: "Preview", then "See all (N)" styled like the link
+   under the area's name. The whole square is the link. */
 .LIGHT a.home-block--all,
 .DARK a.home-block--all {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
   padding: 0.6rem;
-  font-size: 0.75rem;
-  line-height: 1.3;
-  color: var(--home-ink);
-  background: var(--home-ground);
-  border: 1px dashed var(--home-muted);
+  background: var(--home-surface);
+  /* No visible border until hovered or focused. */
+  border: 1px dashed transparent;
+  transition: border-color 150ms ease;
 }
 
 .LIGHT a.home-block--all:hover,
 .DARK a.home-block--all:hover,
 a.home-block--all:focus-visible {
-  border-color: var(--accent-color);
+  border-color: var(--home-muted);
+}
+
+.home-block-all-link {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--home-muted);
+  border-bottom: 1px dashed var(--home-muted);
+}
+
+a.home-block--all:hover .home-block-all-link,
+a.home-block--all:focus-visible .home-block-all-link {
+  color: var(--home-ink);
+  border-bottom-color: var(--home-ink);
 }
 
 .home-block-all-label {

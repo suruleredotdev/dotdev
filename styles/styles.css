@@ -339,7 +339,7 @@ body.DARK {
   }
 }
 
-/* Accounts elsewhere: four across on desktop, two on tablets and phones. */
+/* Accounts to follow: four across on desktop, two on tablets and phones. */
 .home-grid--social {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -350,8 +350,8 @@ body.DARK {
   }
 }
 
-/* A hairline and clear space between the page's sections and the links
-   to elsewhere. */
+/* A hairline and clear space between the page's sections and the accounts
+   to follow. */
 .home-divider {
   height: 0;
   margin: 4rem 0 3rem;

@@ -76,7 +76,7 @@ export interface HomeConfig {
     previewLabel: string;
     areas: HomeArea[];
   };
-  /** Accounts elsewhere, below a divider at the bottom of the homepage. */
+  /** Accounts to follow, below a divider at the bottom of the homepage. */
   social: {
     title: string;
     intro: string;

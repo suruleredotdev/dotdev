@@ -350,13 +350,54 @@ body.DARK {
   }
 }
 
-/* A hairline and clear space between the page's sections and the accounts
-   to follow. */
+/* A break before the accounts: three small dots, centred, in the muted
+   colour, so it doesn't read as another section heading's rule. */
 .home-divider {
-  height: 0;
-  margin: 4rem 0 3rem;
+  height: 4px;
+  width: 42px; /* three 14px repeats, one dot each */
+  margin: 4.5rem auto 3.5rem;
   border: 0;
-  border-top: 1px solid var(--home-line);
+  background: radial-gradient(circle, var(--home-muted) 1.5px, transparent 2px) 0 50% / 14px 4px repeat-x;
+  opacity: 0.8;
+}
+
+/* A list that grows open and shut (the essays' "Show all"): rows 0fr to
+   1fr, fading; its rows then fade in one after another. */
+.home-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 360ms ease, opacity 240ms ease;
+}
+
+.home-collapse > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.home-collapse--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-collapse--open .home-rows > li {
+    animation: home-row-in 260ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 30ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-collapse {
+    transition: none;
+  }
+}
+
+@keyframes home-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35rem);
+  }
 }
 
 .home-grid > li {

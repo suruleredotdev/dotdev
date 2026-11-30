@@ -175,24 +175,38 @@ export const EssaysSection = ({
       </ul>
 
       {earlier.length > 0 && (
-        <ol id="essays-earlier" className="home-rows" hidden={!open}>
-          {earlier.map((essay, i) => (
-            <li key={i}>
-              <EssayLink essay={essay} className="home-row">
-                <span className="home-row-title">
-                  {essay.title}
-                  {essay.isExternal && <ExternalLinkIcon />}
-                </span>
-                {essay.description && (
-                  <span className="home-row-text">
-                    {clip(essay.description, 140)}
-                  </span>
-                )}
-                <span className="home-meta">{formatDate(essay.published)}</span>
-              </EssayLink>
-            </li>
-          ))}
-        </ol>
+        // Grows open (and shut) rather than appearing; closed, it's inert so
+        // its links can't be tabbed to.
+        <div
+          className={`home-collapse${open ? " home-collapse--open" : ""}`}
+          {...(open ? {} : ({ inert: "" } as any))}
+        >
+          <div>
+            <ol id="essays-earlier" className="home-rows">
+              {earlier.map((essay, i) => (
+                <li
+                  key={i}
+                  style={{ "--i": Math.min(i, 12) } as React.CSSProperties}
+                >
+                  <EssayLink essay={essay} className="home-row">
+                    <span className="home-row-title">
+                      {essay.title}
+                      {essay.isExternal && <ExternalLinkIcon />}
+                    </span>
+                    {essay.description && (
+                      <span className="home-row-text">
+                        {clip(essay.description, 140)}
+                      </span>
+                    )}
+                    <span className="home-meta">
+                      {formatDate(essay.published)}
+                    </span>
+                  </EssayLink>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       )}
     </section>
   );

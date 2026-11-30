@@ -1,0 +1,53 @@
+{
+  "model": "claude-opus-5-5",
+  "areas": {
+    "Historiography": {
+      "summary": "Centred on West Africa's past and the sources used to reconstruct it: Timbuktu and Kano chronicles, Arabic and Ajami manuscripts, Nsibidi and Bamum scripts, and archaeology at Tichitt, Ife, Igbo-Ukwu, Sukur and Lake Chad. Colonial-era expeditions by Frobenius, the Landers and N.W. Thomas sit beside digital archives and recent scholarship that rereads them. Around this core run wider threads on myth, oral tradition as record, early Christianity, Mesopotamia and Phoenicia.",
+      "themes": [
+        "west african states",
+        "manuscripts and scripts",
+        "archaeology of nigeria",
+        "colonial expeditions",
+        "myth and oral record"
+      ],
+      "generatedAt": "2026-11-30",
+      "blocksRead": 300
+    },
+    "Sensemaking": {
+      "summary": "Writing systems and symbol traditions, weighted toward Africa: Nsibidi, Adinkra, Adire, Kente, Sona drawings, Bogolanfini and Yoruba carving, set beside Ogham, Dongba, Hittite calendars, mandalas, yantras and Wuxing. Jung and Joseph Campbell frame symbols as a language of the unconscious, while decipherment histories trace how forgotten scripts are recovered. A smaller strand gathers digital tools for making sense of information across time, from timeline authoring and archive visualisation to long-form reading aids.",
+      "themes": [
+        "african writing systems",
+        "textile pattern symbolism",
+        "script decipherment",
+        "jungian symbolism",
+        "information visualisation tools"
+      ],
+      "generatedAt": "2026-11-30",
+      "blocksRead": 63
+    },
+    "Permaculture": {
+      "summary": "Permaculture and regenerative agriculture traced from small-space gardening to landscape restoration, with a strong focus on Nigeria and wider Africa: Odeda Farm, Badagry's forest garden, Senegal's Green Wall, Rwanda, Zimbabwe and Ethiopia. Water recurs throughout, from rooftop rainwater harvesting and India's Arvari River revival to dams, groundwater and desalination. Earthen building in mud and rammed earth, soil microbiology, composting, intercropping of plantain and cassava, and urban farms in Detroit, New York and South Africa round it out.",
+      "themes": [
+        "african permaculture practice",
+        "water harvesting and restoration",
+        "soil and composting",
+        "urban and small-space growing",
+        "earthen natural building"
+      ],
+      "generatedAt": "2026-11-30",
+      "blocksRead": 150
+    },
+    "Technology": {
+      "summary": "Hands-on cloud operations material, including AWS services, Docker, NGINX reverse proxies, Nomad clusters and unikernels, sits beside papers on running systems at scale such as Google's Borg and Netflix's distributed counters. The same infrastructure then appears physically and politically: Microsoft's underwater datacenters, Facebook's abandoned drilling fluid off Oregon, IETF and internet governance, and data protection in Africa. Self-hosting tools like pfSense, Plausible and Ansible-built private clouds link the practical guides to questions of ownership and privacy.",
+      "themes": [
+        "containers and orchestration",
+        "distributed systems at scale",
+        "self-hosted infrastructure",
+        "physical datacenters",
+        "privacy and governance"
+      ],
+      "generatedAt": "2026-11-30",
+      "blocksRead": 68
+    }
+  }
+}
